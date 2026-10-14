@@ -1,60 +1,62 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState } from "react";
+import { Megaphone, Compass, HeartHandshake, Newspaper, Images, FileText, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import heroImg from "@/assets/hero.jpg";
-import communityImg from "@/assets/community.jpg";
-import { site } from "@/config/site";
-import { articles, benefits, events, isUpcoming, people } from "@/content/data";
-import { ArticleCard, CtaBand, EventCard, PersonCard, SectionHeading, TextLink } from "@/components/site/blocks";
+import { HeroCarousel } from "@/components/site/HeroCarousel";
+import { articles, benefits, eventCategories, events, images, isUpcoming, people, sponsorshipBenefits, type EventCategory } from "@/content/data";
+import { ArticleCard, CtaBand, EmptyState, EventCard, FilterPills, PersonCard, PlaceholderTag, SectionHeading, TextLink } from "@/components/site/blocks";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
-  head: () => seo("Advancing Professional Excellence Across Borders", site.description),
+  head: () => seo("Connecting Chartered Accountants in Thailand", "The Thai (Bangkok) Chapter of ICAI — networking, knowledge sharing, CPD and community for ICAI members in Thailand."),
   component: Home,
 });
 
+const announcements = [
+  "Membership Renewal 2026 — details will be announced by the chapter.",
+  "Upcoming event schedule to be published soon.",
+];
+
 function Home() {
-  const upcoming = events.filter(isUpcoming).sort((a, b) => a.date.localeCompare(b.date)).slice(0, 3);
-  const [lead, ...rest] = articles;
+  const [cat, setCat] = useState<EventCategory | "All">("All");
+  const upcoming = events.filter(isUpcoming).filter((e) => cat === "All" || e.category === cat).sort((a, b) => a.date.localeCompare(b.date)).slice(0, 3);
   return (
     <>
-      <section className="relative isolate overflow-hidden bg-teal-deep text-primary-foreground">
-        <img src={heroImg} alt="" width={1600} height={1008} className="absolute inset-0 -z-10 h-full w-full object-cover" />
-        <div className="absolute inset-0 -z-10 bg-hero-overlay" />
-        <div className="container-page flex min-h-[78vh] flex-col justify-center py-24">
-          <p className="eyebrow animate-in fade-in slide-in-from-bottom-2 duration-700">An international professional institute</p>
-          <h1 className="mt-6 max-w-3xl text-5xl leading-[1.02] md:text-7xl animate-in fade-in slide-in-from-bottom-3 duration-700">
-            Advancing Professional Excellence <em className="text-copper">Across Borders</em>
-          </h1>
-          <p className="mt-8 max-w-xl text-lg leading-relaxed text-primary-foreground/80">
-            We support professionals through continuing development, the exchange of knowledge and meaningful international collaboration.
-          </p>
-          <div className="mt-10 flex flex-wrap gap-3">
-            <Button asChild variant="copper" size="lg"><Link to="/membership">Explore Membership</Link></Button>
-            <Button asChild variant="outlineLight" size="lg" className="rounded-sm"><Link to="/events">Discover Events</Link></Button>
-          </div>
+      <HeroCarousel />
+
+      <section aria-label="Announcements" className="border-b border-border bg-card">
+        <div className="container-page flex flex-col gap-3 py-4 text-sm md:flex-row md:items-center md:gap-6">
+          <span className="inline-flex items-center gap-2 eyebrow"><Megaphone className="h-4 w-4" aria-hidden /> Announcements</span>
+          <ul className="flex flex-1 flex-col gap-1 md:flex-row md:gap-8">
+            {announcements.map((a) => <li key={a} className="text-muted-foreground">{a}</li>)}
+          </ul>
+          <PlaceholderTag>Editable notices</PlaceholderTag>
         </div>
       </section>
 
       <section className="container-page grid gap-14 py-24 md:grid-cols-2 md:items-center">
         <div>
-          <p className="eyebrow">Who we are</p>
-          <h2 className="mt-4 text-4xl text-teal md:text-5xl">A professional home for a connected world.</h2>
+          <p className="eyebrow">About the chapter</p>
+          <h2 className="mt-4 text-4xl text-teal md:text-5xl">A professional home for ICAI members in Thailand.</h2>
           <div className="rule-copper my-8" />
           <p className="leading-relaxed text-muted-foreground">
-            {site.name} brings together professionals working across countries and disciplines. Our mission is to raise standards of practice, foster lifelong learning and create opportunities for members to learn from one another.
+            The Thai (Bangkok) Chapter of ICAI brings together Chartered Accountants and ICAI members living and working in Thailand — offering a platform to connect, learn from one another and build a supportive professional community.
           </p>
-          <div className="mt-8"><TextLink to="/about">About the Institute</TextLink></div>
+          <div className="mt-8"><TextLink to="/chapter/about">Learn more</TextLink></div>
         </div>
-        <img src={communityImg} alt="Members in a roundtable discussion" width={1200} height={912} loading="lazy" className="aspect-[4/3] w-full object-cover shadow-card" />
+        <figure>
+          <img src={images.members.src} alt={images.members.alt} width={images.members.w} height={images.members.h} loading="lazy" className="aspect-[692/443] w-full object-cover shadow-card" />
+          <figcaption className="mt-3 text-xs text-muted-foreground">Members of the Thai (Bangkok) Chapter of ICAI</figcaption>
+        </figure>
       </section>
 
       <section className="bg-card py-24">
         <div className="container-page">
-          <SectionHeading eyebrow="Membership benefits" title="Support at every stage of your career." action={<TextLink to="/membership">All benefits</TextLink>} />
+          <SectionHeading eyebrow="Membership benefits" title="Why join the chapter." action={<Button asChild variant="copper" size="lg"><Link to="/membership/register">Register Now</Link></Button>} />
           <div className="grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-3">
             {benefits.map((b) => (
               <div key={b.title} className="bg-card p-8 transition-colors hover:bg-ivory">
-                <b.icon className="h-7 w-7 text-copper" strokeWidth={1.4} />
+                <b.icon className="h-7 w-7 text-copper" strokeWidth={1.4} aria-hidden />
                 <h3 className="mt-6 text-2xl text-teal">{b.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{b.text}</p>
               </div>
@@ -64,34 +66,59 @@ function Home() {
       </section>
 
       <section className="container-page py-24">
-        <SectionHeading eyebrow="Upcoming events" title="Learn, connect and contribute." action={<TextLink to="/events">View all events</TextLink>} />
-        <div className="grid gap-6 md:grid-cols-3">{upcoming.map((e) => <EventCard key={e.slug} event={e} />)}</div>
+        <SectionHeading eyebrow="Upcoming events" title="Learn, connect and contribute." intro="Sample listings are illustrative and not confirmed events. Times are Thailand time (ICT)."
+          action={<div className="flex gap-6"><TextLink to="/events">All events</TextLink><TextLink to="/events" search={{ view: "past" }}>Past events</TextLink></div>} />
+        <FilterPills label="Filter events by category" options={eventCategories} value={cat} onChange={setCat} />
+        <div className="mt-10">
+          {upcoming.length ? <div className="grid gap-6 md:grid-cols-3">{upcoming.map((e) => <EventCard key={e.slug} event={e} />)}</div> : <EmptyState text="No upcoming events in this category yet." />}
+        </div>
       </section>
 
       <section className="bg-muted py-24">
         <div className="container-page">
-          <SectionHeading eyebrow="Insights & announcements" title="Latest from the Institute." action={<TextLink to="/insights">All insights</TextLink>} />
-          <div className="grid gap-6 lg:grid-cols-3">
-            {lead && <div className="lg:row-span-2"><ArticleCard article={lead} feature /></div>}
-            {rest.slice(0, 4).map((a) => <ArticleCard key={a.slug} article={a} />)}
+          <SectionHeading eyebrow="Chapter leadership" title="Managing Committee." intro="Names, titles and photographs will be added once approved by the chapter." action={<TextLink to="/chapter/managing-committee">Meet the committee</TextLink>} />
+          <div className="grid gap-6 lg:grid-cols-[1.2fr_2fr]">
+            <article className="border-t-2 border-copper bg-card p-8 shadow-card">
+              <p className="eyebrow">Chairperson's message</p>
+              <p className="mt-5 font-serif text-2xl leading-snug text-teal">A message from the Chairperson will appear here once provided.</p>
+              <PlaceholderTag>Placeholder</PlaceholderTag>
+              <div className="mt-6"><TextLink to="/chapter/chairpersons-message">Read the message</TextLink></div>
+            </article>
+            <div className="grid grid-cols-2 gap-6 md:grid-cols-4">{people.slice(0, 4).map((p, i) => <PersonCard key={i} person={p} />)}</div>
           </div>
         </div>
       </section>
 
       <section className="container-page py-24">
-        <SectionHeading eyebrow="Leadership" title="Guided by experienced professionals." action={<TextLink to="/leadership">Meet the leadership</TextLink>} />
-        <div className="grid grid-cols-2 gap-6 md:grid-cols-4">{people.slice(0, 4).map((p) => <PersonCard key={p.role} person={p} />)}</div>
+        <SectionHeading eyebrow="Media & insights" title="News, newsletters and highlights." action={<TextLink to="/media">Visit media</TextLink>} />
+        <div className="grid gap-6 lg:grid-cols-3">{articles.map((a) => <ArticleCard key={a.slug} article={a} />)}</div>
+        <ul className="mt-10 grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            { to: "/media/gallery", label: "Photo gallery", icon: Images },
+            { to: "/media/newsletters", label: "Newsletters", icon: Newspaper },
+            { to: "/media/highlights", label: "Event highlights", icon: Sparkles },
+            { to: "/media/publications", label: "Publications & downloads", icon: FileText },
+          ].map((m) => (
+            <li key={m.to} className="bg-background p-6"><m.icon className="h-5 w-5 text-copper" aria-hidden /><div className="mt-3"><TextLink to={m.to}>{m.label}</TextLink></div></li>
+          ))}
+        </ul>
       </section>
 
       <section className="bg-teal py-24 text-primary-foreground">
-        <div className="container-page">
-          <SectionHeading light align="center" eyebrow="International community" title="Partners & collaborators" intro="Partner and collaborator logos will appear here once relationships are confirmed and approved." />
-          <div className="grid grid-cols-2 gap-px bg-primary-foreground/10 md:grid-cols-5">
-            {Array.from({ length: 5 }).map((_, i) => (
-              <div key={i} className="flex h-28 items-center justify-center bg-teal">
-                <span className="placeholder-tag">Partner logo</span>
-              </div>
-            ))}
+        <div className="container-page grid gap-12 md:grid-cols-2">
+          <div>
+            <Compass className="h-8 w-8 text-copper" aria-hidden />
+            <p className="eyebrow mt-6">New migrants</p>
+            <h2 className="mt-4 text-4xl md:text-5xl">New to Thailand?</h2>
+            <p className="mt-5 leading-relaxed text-primary-foreground/80">If you are an ICAI member relocating to or newly living in Thailand, the chapter can help you connect with fellow professionals and find official resources.</p>
+            <div className="mt-8 flex flex-wrap gap-6"><TextLink light to="/new-migrants">Resources for new arrivals</TextLink><TextLink light to="/contact">Get in touch</TextLink></div>
+          </div>
+          <div>
+            <HeartHandshake className="h-8 w-8 text-copper" aria-hidden />
+            <p className="eyebrow mt-6">Sponsorship</p>
+            <h2 className="mt-4 text-4xl md:text-5xl">Partner with the chapter.</h2>
+            <ul className="mt-5 space-y-2 text-primary-foreground/80">{sponsorshipBenefits.map((b) => <li key={b}>— {b}</li>)}</ul>
+            <div className="mt-8"><TextLink light to="/sponsorship">Sponsor enquiry</TextLink></div>
           </div>
         </div>
       </section>

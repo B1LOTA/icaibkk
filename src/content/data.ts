@@ -1,87 +1,127 @@
-// Centralised sample content. Everything here is PLACEHOLDER content
-// to be replaced with client-approved information.
-import { Award, BookOpen, Globe2, Users, GraduationCap, Briefcase } from "lucide-react";
+// Centralised chapter content. Items marked `placeholder` or `illustrative`
+// must be replaced with chapter-approved information before going live.
+import { BookOpen, CalendarHeart, GraduationCap, Handshake, Library, Users } from "lucide-react";
+import bangkokImg from "@/assets/hero-bangkok.jpg";
+import networkingImg from "@/assets/hero-networking.jpg";
+import conferenceImg from "@/assets/hero-conference.jpg";
+import membersAsset from "@/assets/chapter-members.jpg.asset.json";
+
+export const images = {
+  members: { src: membersAsset.url, w: 692, h: 443, alt: "Members of the Thai (Bangkok) Chapter of ICAI" },
+  bangkok: { src: bangkokImg, w: 1920, h: 1088, alt: "Bangkok skyline at dusk across the Chao Phraya River" },
+  networking: { src: networkingImg, w: 1920, h: 1088, alt: "Illustrative image: professionals networking at an evening reception" },
+  conference: { src: conferenceImg, w: 1920, h: 1088, alt: "Illustrative image: panel discussion at a professional seminar" },
+};
 
 export const benefits = [
-  { icon: GraduationCap, title: "Continuing Development", text: "Structured learning programmes, workshops and masterclasses designed to keep your expertise current." },
-  { icon: Globe2, title: "International Network", text: "Connect with peers across regions through chapters, roundtables and cross-border initiatives." },
-  { icon: BookOpen, title: "Knowledge Library", text: "Access technical guidance, research briefings and member-only publications." },
-  { icon: Users, title: "Mentoring & Community", text: "Give and receive guidance through peer mentoring and special interest groups." },
-  { icon: Award, title: "Professional Recognition", text: "Demonstrate your commitment to high standards of practice and ethics." },
-  { icon: Briefcase, title: "Career Support", text: "Opportunities, resources and events to support each stage of your career." },
+  { icon: Users, title: "Professional networking", text: "Meet fellow Chartered Accountants and finance professionals working across Thailand." },
+  { icon: BookOpen, title: "Knowledge sharing", text: "Exchange practical insight on accounting, tax, audit and business developments." },
+  { icon: GraduationCap, title: "Continuing professional development", text: "Take part in learning sessions designed to keep your expertise current." },
+  { icon: CalendarHeart, title: "Community events", text: "Join social and cultural gatherings that bring members and families together." },
+  { icon: Handshake, title: "Professional connections", text: "Build relationships with peers, mentors and organisations in the region." },
+  { icon: Library, title: "Chapter programs & resources", text: "Access chapter programs, publications and resources as they become available." },
 ];
 
-export type EventCategory = "Conference" | "Webinar" | "Workshop" | "Networking";
+export type EventCategory = "Professional Development" | "Technical Seminar" | "Networking" | "Social";
 export type EventItem = {
-  slug: string; title: string; date: string; time: string; location: string;
-  category: EventCategory; summary: string; body: string[];
+  slug: string; title: string; date: string; time: string; location: string; format: "In person" | "Online" | "Hybrid";
+  category: EventCategory; summary: string; body: string[]; image: keyof typeof images;
 };
 
+// ILLUSTRATIVE sample events — not confirmed. Replace with chapter-approved events.
 export const events: EventItem[] = [
-  { slug: "annual-international-forum", title: "Annual International Forum", date: "2026-11-19", time: "09:00 – 17:30", location: "Venue to be confirmed", category: "Conference", summary: "A full-day forum bringing members together to explore the future of the profession.", body: ["Join members and guest speakers for a day of keynotes, panel discussions and breakout sessions.", "Programme details and speakers will be announced closer to the date."] },
-  { slug: "regulatory-update-webinar", title: "Regulatory Update Briefing", date: "2026-11-04", time: "12:00 – 13:00", location: "Online", category: "Webinar", summary: "A concise briefing on recent regulatory developments relevant to members.", body: ["An online session covering recent developments and their practical implications.", "A recording will be made available to registered members."] },
-  { slug: "leadership-masterclass", title: "Leadership Masterclass", date: "2026-12-02", time: "14:00 – 17:00", location: "Venue to be confirmed", category: "Workshop", summary: "An interactive workshop on leading teams in a changing professional landscape.", body: ["A practical, small-group session focused on leadership skills.", "Places are limited to encourage discussion."] },
-  { slug: "year-end-members-reception", title: "Year-End Members' Reception", date: "2026-12-10", time: "18:00 – 20:30", location: "Venue to be confirmed", category: "Networking", summary: "An evening reception to celebrate the year and connect with fellow members.", body: ["An informal evening for members and guests.", "Further details will be shared with registrants."] },
-  { slug: "digital-practice-workshop", title: "Digital Practice Workshop", date: "2026-08-21", time: "10:00 – 13:00", location: "Online", category: "Workshop", summary: "Exploring practical digital tools for modern professional practice.", body: ["A hands-on online workshop.", "Session materials are available to members."] },
-  { slug: "mid-year-networking-evening", title: "Mid-Year Networking Evening", date: "2026-06-18", time: "18:00 – 20:00", location: "Venue to be confirmed", category: "Networking", summary: "An evening of connection across our member community.", body: ["Members gathered to connect and exchange ideas.", "Thank you to everyone who attended."] },
-  { slug: "ethics-in-practice-webinar", title: "Ethics in Practice", date: "2026-05-07", time: "12:00 – 13:00", location: "Online", category: "Webinar", summary: "Navigating ethical challenges in everyday professional work.", body: ["A discussion of real-world ethical scenarios.", "A recording is available in the members' library."] },
+  { slug: "sample-cpd-session", title: "Sample CPD Learning Session", date: "2026-11-21", time: "18:30 – 20:30 ICT", location: "Bangkok — venue to be confirmed", format: "In person", category: "Professional Development", image: "conference", summary: "An illustrative example of how a continuing professional development session will appear.", body: ["This is a sample listing used to demonstrate the events layout.", "Topic, speakers, CPE eligibility and registration details will be published only once confirmed by the chapter."] },
+  { slug: "sample-technical-webinar", title: "Sample Technical Update Webinar", date: "2026-12-05", time: "12:00 – 13:00 ICT", location: "Online", format: "Online", category: "Technical Seminar", image: "bangkok", summary: "An illustrative online technical briefing listing.", body: ["This is a sample listing used to demonstrate the events layout.", "Details will be announced by the chapter."] },
+  { slug: "sample-members-networking-evening", title: "Sample Members' Networking Evening", date: "2026-12-12", time: "19:00 – 21:30 ICT", location: "Bangkok — venue to be confirmed", format: "In person", category: "Networking", image: "networking", summary: "An illustrative networking evening listing for members and guests.", body: ["This is a sample listing used to demonstrate the events layout.", "Date, venue and registration will be confirmed by the chapter."] },
+  { slug: "sample-community-gathering", title: "Sample Community Gathering", date: "2026-08-30", time: "17:00 – 20:00 ICT", location: "Bangkok", format: "In person", category: "Social", image: "networking", summary: "An illustrative past event listing.", body: ["This sample shows how past events will be archived.", "Approved photographs and highlights can be added here."] },
+];
+export const eventCategories: EventCategory[] = ["Professional Development", "Technical Seminar", "Networking", "Social"];
+
+export type ArticleCategory = "News" | "Announcements" | "Newsletters" | "Event Highlights";
+export type Article = { slug: string; title: string; date: string; category: ArticleCategory; excerpt: string; body: string[] };
+// PLACEHOLDER articles — replace with approved chapter news.
+export const articles: Article[] = [
+  { slug: "website-launch", title: "Welcome to the chapter's new website", date: "2026-10-14", category: "Announcements", excerpt: "A new home for chapter news, events and membership information.", body: ["The chapter's website brings together news, events, membership and resources in one place.", "Content will be expanded as approved material becomes available."] },
+  { slug: "membership-renewals-2026", title: "Membership renewals for 2026", date: "2026-10-10", category: "News", excerpt: "Renewal details will be published once confirmed by the chapter.", body: ["Renewal instructions, fees and payment details will be shared once approved by the Managing Committee.", "For questions in the meantime, please contact the chapter by email or WhatsApp."] },
+  { slug: "newsletter-placeholder", title: "Chapter newsletter — coming soon", date: "2026-10-01", category: "Newsletters", excerpt: "Newsletter issues will be published here when available.", body: ["Newsletter issues will be added once approved by the chapter."] },
 ];
 
-export const eventCategories: EventCategory[] = ["Conference", "Webinar", "Workshop", "Networking"];
+export type Person = { name: string; role: string; group: "Managing" | "Advisory" | "Past" };
+// PLACEHOLDER — no names are invented. Replace with approved profiles.
+export const people: Person[] = [
+  { name: "Name to be confirmed", role: "Chairperson", group: "Managing" },
+  { name: "Name to be confirmed", role: "Vice Chairperson", group: "Managing" },
+  { name: "Name to be confirmed", role: "Secretary", group: "Managing" },
+  { name: "Name to be confirmed", role: "Treasurer", group: "Managing" },
+  { name: "Name to be confirmed", role: "Committee Member", group: "Managing" },
+  { name: "Name to be confirmed", role: "Committee Member", group: "Managing" },
+  { name: "Name to be confirmed", role: "Advisor", group: "Advisory" },
+  { name: "Name to be confirmed", role: "Advisor", group: "Advisory" },
+  { name: "Name to be confirmed", role: "Past Chairperson", group: "Past" },
+];
 
-export type ArticleCategory = "Insights" | "Announcements" | "Guidance" | "Member Stories";
-export type Article = {
-  slug: string; title: string; date: string; category: ArticleCategory; author: string;
-  excerpt: string; body: string[]; readTime: string;
+export type Section = {
+  slug: string; label: string; title: string; intro: string; body: string[];
+  placeholder?: boolean; people?: Person["group"]; external?: { href: string; label: string };
 };
 
-export const articles: Article[] = [
-  { slug: "professional-standards-in-a-global-context", title: "Professional Standards in a Global Context", date: "2026-10-02", category: "Insights", author: "Editorial Team", readTime: "6 min", excerpt: "How professionals can navigate differing expectations when working across jurisdictions.", body: ["Working across borders brings opportunity — and complexity. Differing standards, expectations and cultural norms all shape professional practice.", "In this piece we outline a practical framework for thinking about consistency of quality while respecting local requirements.", "This is placeholder copy to be replaced with client-approved editorial content."] },
-  { slug: "membership-intake-now-open", title: "Membership Intake Now Open", date: "2026-09-24", category: "Announcements", author: "Membership Office", readTime: "2 min", excerpt: "Applications are now being accepted for the upcoming membership intake.", body: ["We are pleased to announce that applications for the upcoming membership intake are now open.", "Visit the Membership page for categories, eligibility and next steps.", "This is placeholder copy to be replaced with client-approved content."] },
-  { slug: "a-practical-guide-to-cpd-planning", title: "A Practical Guide to CPD Planning", date: "2026-09-10", category: "Guidance", author: "Professional Development Committee", readTime: "8 min", excerpt: "A step-by-step approach to building a meaningful development plan for the year.", body: ["Continuing professional development is most valuable when it is intentional.", "Start by reflecting on your goals, identify gaps, and choose a balanced mix of learning formats.", "This is placeholder copy to be replaced with client-approved guidance."] },
-  { slug: "building-a-career-across-borders", title: "Building a Career Across Borders", date: "2026-08-28", category: "Member Stories", author: "Member Contributor", readTime: "5 min", excerpt: "A member reflects on relocating and rebuilding a professional network abroad.", body: ["Moving countries is as much a professional transition as a personal one.", "This story illustrates the role a professional community can play during that change.", "This is placeholder copy to be replaced with a client-approved member story."] },
-  { slug: "technology-and-the-future-of-practice", title: "Technology and the Future of Practice", date: "2026-08-12", category: "Insights", author: "Editorial Team", readTime: "7 min", excerpt: "Considering how emerging tools are reshaping everyday professional work.", body: ["Emerging technologies are changing how professionals work, communicate and deliver value.", "We consider the opportunities, the risks and the enduring importance of judgement.", "This is placeholder copy to be replaced with client-approved editorial content."] },
-  { slug: "updated-code-of-conduct-guidance", title: "Updated Code of Conduct Guidance", date: "2026-07-30", category: "Guidance", author: "Standards Committee", readTime: "4 min", excerpt: "An overview of recently updated guidance for members.", body: ["This note summarises updated guidance for members.", "Members should review the full guidance in the resource library.", "This is placeholder copy to be replaced with client-approved content."] },
+export const chapterSections: Section[] = [
+  { slug: "about", label: "About the Chapter", title: "About the Chapter", intro: "A community for ICAI members living and working in Thailand.", body: ["The Thai (Bangkok) Chapter of ICAI brings together Chartered Accountants and members of the Institute of Chartered Accountants of India who live or work in Thailand.", "The chapter aims to offer a platform for networking, knowledge sharing, continuing professional development and community among its members.", "Details of the chapter's history and formal status will be added once supplied and approved by the chapter."] },
+  { slug: "mission-vision", label: "Mission & Vision", title: "Mission & Vision", intro: "Draft wording to be approved by the Managing Committee.", placeholder: true, body: ["Mission (draft): To connect ICAI members in Thailand and support their professional growth through learning, networking and community.", "Vision (draft): A trusted, welcoming professional community for Chartered Accountants in Thailand."] },
+  { slug: "chairpersons-message", label: "Chairperson's Message", title: "Chairperson's Message", intro: "A message from the Chairperson will appear here.", placeholder: true, body: ["The Chairperson's message will be published once provided by the chapter."] },
+  { slug: "managing-committee", label: "Managing Committee", title: "Managing Committee", intro: "Profiles will be added once names, titles and photographs are approved.", people: "Managing", body: [] },
+  { slug: "advisory-committee", label: "Advisory Committee", title: "Advisory Committee", intro: "Shown if applicable to the chapter.", people: "Advisory", body: [] },
+  { slug: "past-chairpersons", label: "Past Chairpersons", title: "Past Chairpersons", intro: "Shown if applicable to the chapter.", people: "Past", body: [] },
+  { slug: "icai-india", label: "ICAI India Overview", title: "ICAI India Overview", intro: "The Institute of Chartered Accountants of India.", body: ["The Institute of Chartered Accountants of India (ICAI) is a statutory body established under the Chartered Accountants Act, 1949, to regulate the profession of Chartered Accountancy in India.", "For official information on the Institute, its members and its standards, please visit the ICAI website."], external: { href: "https://www.icai.org/", label: "Visit icai.org" } },
+  { slug: "policies", label: "Policies & Documents", title: "Policies & Documents", intro: "Approved chapter policies and documents will be listed here.", placeholder: true, body: ["No documents have been published yet."] },
 ];
 
-export const articleCategories: ArticleCategory[] = ["Insights", "Announcements", "Guidance", "Member Stories"];
-
-export type Person = { name: string; role: string; group: "Board" | "Committee"; bio: string };
-export const people: Person[] = [
-  { name: "Name to be confirmed", role: "President", group: "Board", bio: "Biography to be provided by the client." },
-  { name: "Name to be confirmed", role: "Vice President", group: "Board", bio: "Biography to be provided by the client." },
-  { name: "Name to be confirmed", role: "Secretary", group: "Board", bio: "Biography to be provided by the client." },
-  { name: "Name to be confirmed", role: "Treasurer", group: "Board", bio: "Biography to be provided by the client." },
-  { name: "Name to be confirmed", role: "Chair, Professional Development", group: "Committee", bio: "Biography to be provided by the client." },
-  { name: "Name to be confirmed", role: "Chair, Membership", group: "Committee", bio: "Biography to be provided by the client." },
-  { name: "Name to be confirmed", role: "Chair, Events", group: "Committee", bio: "Biography to be provided by the client." },
-  { name: "Name to be confirmed", role: "Chair, Communications", group: "Committee", bio: "Biography to be provided by the client." },
+export const membershipSections: Section[] = [
+  { slug: "benefits", label: "Membership Benefits", title: "Membership Benefits", intro: "What membership of the chapter offers.", body: [] },
+  { slug: "types", label: "Types of Membership", title: "Types of Membership", intro: "Membership categories will be confirmed by the chapter.", placeholder: true, body: ["Membership categories, eligibility and any fees will be published here once approved by the Managing Committee. No fees are shown until then."] },
+  { slug: "brochure", label: "Membership Brochure", title: "Membership Brochure", intro: "A downloadable brochure will be available here.", placeholder: true, body: ["The membership brochure will be added once approved."] },
+  { slug: "feedback", label: "Member Feedback", title: "Member Feedback", intro: "We welcome your suggestions.", body: ["Share your feedback on chapter events, programs and services by email or WhatsApp. An online feedback form can be added once a secure backend is connected."] },
+  { slug: "volunteering", label: "Volunteering", title: "Volunteering", intro: "Help shape the chapter's activities.", body: ["Members interested in supporting events, programs or communications are welcome to get in touch with the chapter."] },
 ];
 
-export const membershipCategories = [
-  { name: "Student", for: "Students currently enrolled in a relevant programme of study.", features: ["Access to learning resources", "Student events", "Mentoring opportunities"] },
-  { name: "Associate", for: "Early-career professionals building their practice.", features: ["All Student benefits", "CPD programme access", "Networking events", "Knowledge library"], featured: true },
-  { name: "Member", for: "Established professionals meeting full eligibility criteria.", features: ["All Associate benefits", "Committee participation", "Voting rights", "Member recognition"] },
-  { name: "Corporate", for: "Organisations supporting the development of their teams.", features: ["Team memberships", "Tailored learning", "Event partnerships"] },
+export const mediaSections: Section[] = [
+  { slug: "news", label: "News & Announcements", title: "News & Announcements", intro: "Chapter news and notices.", body: [] },
+  { slug: "gallery", label: "Photo Gallery", title: "Photo Gallery", intro: "Photographs from chapter activities.", body: [] },
+  { slug: "newsletters", label: "Newsletters", title: "Newsletters", intro: "Chapter newsletter issues.", placeholder: true, body: ["Newsletter issues will be published here once available."] },
+  { slug: "publications", label: "Publications & Downloads", title: "Publications & Downloads", intro: "Resources and documents for members.", placeholder: true, body: ["Approved publications and downloads will be listed here."] },
+  { slug: "highlights", label: "Event Highlights", title: "Event Highlights", intro: "Highlights from past chapter events.", placeholder: true, body: ["Highlights will be added with approved photographs after events take place."] },
 ];
 
-export const faqs = [
-  { q: "Who can apply for membership?", a: "Eligibility depends on the membership category. Detailed criteria will be confirmed and published by the Institute." },
-  { q: "How long does the application process take?", a: "Processing times will be confirmed by the Membership Office. Applicants are kept informed at each stage." },
-  { q: "Can I upgrade my membership category later?", a: "Yes — members may apply to move to a different category as their career develops, subject to eligibility." },
-  { q: "Are membership fees available?", a: "Fee information will be published once approved. Please contact us in the meantime." },
-  { q: "Do I need to live in a particular country to join?", a: "The Institute welcomes professionals across multiple countries. Any regional requirements will be noted in the criteria." },
+export const gallery = [
+  { ...images.members, caption: "Members of the Thai (Bangkok) Chapter of ICAI" },
 ];
 
-export const values = [
-  { title: "Integrity", text: "Upholding honesty, transparency and ethical conduct in all we do." },
-  { title: "Excellence", text: "Pursuing the highest standards of knowledge and practice." },
-  { title: "Collaboration", text: "Building bridges between professionals, regions and disciplines." },
-  { title: "Inclusion", text: "Welcoming diverse perspectives and backgrounds." },
+export type Program = { slug: string; title: string; category: string; summary: string; body: string[] };
+// PLACEHOLDER program areas — confirm with the chapter.
+export const programs: Program[] = [
+  { slug: "professional-development", title: "Professional Development", category: "Professional development", summary: "Learning sessions to support members' continuing professional development.", body: ["Program details, schedules and any CPE eligibility will be published once confirmed by the chapter."] },
+  { slug: "technical-seminars", title: "Technical Seminars", category: "Technical seminars", summary: "Briefings on accounting, audit, tax and regulatory topics.", body: ["Seminar topics will be announced by the chapter."] },
+  { slug: "knowledge-sharing", title: "Knowledge Sharing", category: "Knowledge sharing", summary: "Member-led discussions and study circles.", body: ["Format and frequency will be confirmed by the chapter."] },
+  { slug: "networking", title: "Networking", category: "Networking", summary: "Opportunities to meet peers across industries in Thailand.", body: ["Networking events will be listed on the Events page."] },
+  { slug: "community-activities", title: "Community Activities", category: "Community activities", summary: "Social and cultural gatherings for members and families.", body: ["Activities will be announced by the chapter."] },
+];
+
+// Configurable sponsorship tiers — placeholders until approved.
+export const sponsorshipTiers = [
+  { name: "Tier to be confirmed", text: "Benefits and contribution levels will be published once approved." },
+  { name: "Tier to be confirmed", text: "Benefits and contribution levels will be published once approved." },
+  { name: "Event sponsorship", text: "Support an individual event. Details to be agreed with the chapter." },
+];
+export const sponsorshipBenefits = [
+  "Visibility among Chartered Accountants and finance professionals in Thailand",
+  "Association with professional development and community initiatives",
+  "Opportunities to engage with members at chapter events",
 ];
 
 export function formatDate(iso: string, opts: Intl.DateTimeFormatOptions = { day: "numeric", month: "long", year: "numeric" }) {
   return new Date(iso + "T00:00:00Z").toLocaleDateString("en-GB", { ...opts, timeZone: "UTC" });
 }
-export const TODAY = "2026-10-14";
-export const isUpcoming = (e: EventItem) => e.date >= TODAY;
+export const todayBangkok = () => new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Bangkok" });
+export const isUpcoming = (e: EventItem) => e.date >= todayBangkok();
+
+export const memberNav = [{ slug: "register", label: "Register Now" }, { slug: "renew", label: "Renew Membership 2026" }, ...membershipSections];

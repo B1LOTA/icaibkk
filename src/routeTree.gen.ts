@@ -10,23 +10,29 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AboutRouteImport } from './routes/about'
 import { Route as ContactRouteImport } from './routes/contact'
-import { Route as LeadershipRouteImport } from './routes/leadership'
-import { Route as MembershipRouteImport } from './routes/membership'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as NewMigrantsRouteImport } from './routes/new-migrants'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as SponsorshipRouteImport } from './routes/sponsorship'
+import { Route as TermsRouteImport } from './routes/terms'
+import { Route as ChapterIndexRouteImport } from './routes/chapter.index'
+import { Route as ChapterSectionRouteImport } from './routes/chapter.$section'
 import { Route as EventsIndexRouteImport } from './routes/events.index'
 import { Route as EventsSlugRouteImport } from './routes/events.$slug'
-import { Route as InsightsIndexRouteImport } from './routes/insights.index'
-import { Route as InsightsSlugRouteImport } from './routes/insights.$slug'
+import { Route as MediaIndexRouteImport } from './routes/media.index'
+import { Route as MediaSectionRouteImport } from './routes/media.$section'
+import { Route as MembershipIndexRouteImport } from './routes/membership.index'
+import { Route as MembershipSectionRouteImport } from './routes/membership.$section'
+import { Route as MembershipRegisterRouteImport } from './routes/membership.register'
+import { Route as MembershipRenewRouteImport } from './routes/membership.renew'
+import { Route as ProgramsIndexRouteImport } from './routes/programs.index'
+import { Route as ProgramsSlugRouteImport } from './routes/programs.$slug'
+import { Route as MediaNewsSlugRouteImport } from './routes/media.news.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AboutRoute = AboutRouteImport.update({
-  id: '/about',
-  path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -34,14 +40,39 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LeadershipRoute = LeadershipRouteImport.update({
-  id: '/leadership',
-  path: '/leadership',
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
-const MembershipRoute = MembershipRouteImport.update({
-  id: '/membership',
-  path: '/membership',
+const NewMigrantsRoute = NewMigrantsRouteImport.update({
+  id: '/new-migrants',
+  path: '/new-migrants',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SponsorshipRoute = SponsorshipRouteImport.update({
+  id: '/sponsorship',
+  path: '/sponsorship',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChapterIndexRoute = ChapterIndexRouteImport.update({
+  id: '/chapter/',
+  path: '/chapter/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChapterSectionRoute = ChapterSectionRouteImport.update({
+  id: '/chapter/$section',
+  path: '/chapter/$section',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EventsIndexRoute = EventsIndexRouteImport.update({
@@ -54,97 +85,209 @@ const EventsSlugRoute = EventsSlugRouteImport.update({
   path: '/events/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const InsightsIndexRoute = InsightsIndexRouteImport.update({
-  id: '/insights/',
-  path: '/insights/',
+const MediaIndexRoute = MediaIndexRouteImport.update({
+  id: '/media/',
+  path: '/media/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const InsightsSlugRoute = InsightsSlugRouteImport.update({
-  id: '/insights/$slug',
-  path: '/insights/$slug',
+const MediaSectionRoute = MediaSectionRouteImport.update({
+  id: '/media/$section',
+  path: '/media/$section',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MembershipIndexRoute = MembershipIndexRouteImport.update({
+  id: '/membership/',
+  path: '/membership/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MembershipSectionRoute = MembershipSectionRouteImport.update({
+  id: '/membership/$section',
+  path: '/membership/$section',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MembershipRegisterRoute = MembershipRegisterRouteImport.update({
+  id: '/membership/register',
+  path: '/membership/register',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MembershipRenewRoute = MembershipRenewRouteImport.update({
+  id: '/membership/renew',
+  path: '/membership/renew',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProgramsIndexRoute = ProgramsIndexRouteImport.update({
+  id: '/programs/',
+  path: '/programs/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProgramsSlugRoute = ProgramsSlugRouteImport.update({
+  id: '/programs/$slug',
+  path: '/programs/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MediaNewsSlugRoute = MediaNewsSlugRouteImport.update({
+  id: '/media/news/$slug',
+  path: '/media/news/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
-  '/leadership': typeof LeadershipRoute
-  '/membership': typeof MembershipRoute
+  '/login': typeof LoginRoute
+  '/new-migrants': typeof NewMigrantsRoute
+  '/privacy': typeof PrivacyRoute
+  '/sponsorship': typeof SponsorshipRoute
+  '/terms': typeof TermsRoute
+  '/chapter/$section': typeof ChapterSectionRoute
   '/events/$slug': typeof EventsSlugRoute
-  '/insights/$slug': typeof InsightsSlugRoute
+  '/media/$section': typeof MediaSectionRoute
+  '/membership/$section': typeof MembershipSectionRoute
+  '/membership/register': typeof MembershipRegisterRoute
+  '/membership/renew': typeof MembershipRenewRoute
+  '/programs/$slug': typeof ProgramsSlugRoute
+  '/chapter/': typeof ChapterIndexRoute
   '/events/': typeof EventsIndexRoute
-  '/insights/': typeof InsightsIndexRoute
+  '/media/': typeof MediaIndexRoute
+  '/membership/': typeof MembershipIndexRoute
+  '/programs/': typeof ProgramsIndexRoute
+  '/media/news/$slug': typeof MediaNewsSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
-  '/leadership': typeof LeadershipRoute
-  '/membership': typeof MembershipRoute
+  '/login': typeof LoginRoute
+  '/new-migrants': typeof NewMigrantsRoute
+  '/privacy': typeof PrivacyRoute
+  '/sponsorship': typeof SponsorshipRoute
+  '/terms': typeof TermsRoute
+  '/chapter/$section': typeof ChapterSectionRoute
   '/events/$slug': typeof EventsSlugRoute
-  '/insights/$slug': typeof InsightsSlugRoute
+  '/media/$section': typeof MediaSectionRoute
+  '/membership/$section': typeof MembershipSectionRoute
+  '/membership/register': typeof MembershipRegisterRoute
+  '/membership/renew': typeof MembershipRenewRoute
+  '/programs/$slug': typeof ProgramsSlugRoute
+  '/chapter': typeof ChapterIndexRoute
   '/events': typeof EventsIndexRoute
-  '/insights': typeof InsightsIndexRoute
+  '/media': typeof MediaIndexRoute
+  '/membership': typeof MembershipIndexRoute
+  '/programs': typeof ProgramsIndexRoute
+  '/media/news/$slug': typeof MediaNewsSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
-  '/leadership': typeof LeadershipRoute
-  '/membership': typeof MembershipRoute
+  '/login': typeof LoginRoute
+  '/new-migrants': typeof NewMigrantsRoute
+  '/privacy': typeof PrivacyRoute
+  '/sponsorship': typeof SponsorshipRoute
+  '/terms': typeof TermsRoute
+  '/chapter/$section': typeof ChapterSectionRoute
   '/events/$slug': typeof EventsSlugRoute
-  '/insights/$slug': typeof InsightsSlugRoute
+  '/media/$section': typeof MediaSectionRoute
+  '/membership/$section': typeof MembershipSectionRoute
+  '/membership/register': typeof MembershipRegisterRoute
+  '/membership/renew': typeof MembershipRenewRoute
+  '/programs/$slug': typeof ProgramsSlugRoute
+  '/chapter/': typeof ChapterIndexRoute
   '/events/': typeof EventsIndexRoute
-  '/insights/': typeof InsightsIndexRoute
+  '/media/': typeof MediaIndexRoute
+  '/membership/': typeof MembershipIndexRoute
+  '/programs/': typeof ProgramsIndexRoute
+  '/media/news/$slug': typeof MediaNewsSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/about'
     | '/contact'
-    | '/leadership'
-    | '/membership'
+    | '/login'
+    | '/new-migrants'
+    | '/privacy'
+    | '/sponsorship'
+    | '/terms'
+    | '/chapter/$section'
     | '/events/$slug'
-    | '/insights/$slug'
+    | '/media/$section'
+    | '/membership/$section'
+    | '/membership/register'
+    | '/membership/renew'
+    | '/programs/$slug'
+    | '/chapter/'
     | '/events/'
-    | '/insights/'
+    | '/media/'
+    | '/membership/'
+    | '/programs/'
+    | '/media/news/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/about'
     | '/contact'
-    | '/leadership'
-    | '/membership'
+    | '/login'
+    | '/new-migrants'
+    | '/privacy'
+    | '/sponsorship'
+    | '/terms'
+    | '/chapter/$section'
     | '/events/$slug'
-    | '/insights/$slug'
+    | '/media/$section'
+    | '/membership/$section'
+    | '/membership/register'
+    | '/membership/renew'
+    | '/programs/$slug'
+    | '/chapter'
     | '/events'
-    | '/insights'
+    | '/media'
+    | '/membership'
+    | '/programs'
+    | '/media/news/$slug'
   id:
     | '__root__'
     | '/'
-    | '/about'
     | '/contact'
-    | '/leadership'
-    | '/membership'
+    | '/login'
+    | '/new-migrants'
+    | '/privacy'
+    | '/sponsorship'
+    | '/terms'
+    | '/chapter/$section'
     | '/events/$slug'
-    | '/insights/$slug'
+    | '/media/$section'
+    | '/membership/$section'
+    | '/membership/register'
+    | '/membership/renew'
+    | '/programs/$slug'
+    | '/chapter/'
     | '/events/'
-    | '/insights/'
+    | '/media/'
+    | '/membership/'
+    | '/programs/'
+    | '/media/news/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AboutRoute: typeof AboutRoute
   ContactRoute: typeof ContactRoute
-  LeadershipRoute: typeof LeadershipRoute
-  MembershipRoute: typeof MembershipRoute
+  LoginRoute: typeof LoginRoute
+  NewMigrantsRoute: typeof NewMigrantsRoute
+  PrivacyRoute: typeof PrivacyRoute
+  SponsorshipRoute: typeof SponsorshipRoute
+  TermsRoute: typeof TermsRoute
+  ChapterSectionRoute: typeof ChapterSectionRoute
   EventsSlugRoute: typeof EventsSlugRoute
-  InsightsSlugRoute: typeof InsightsSlugRoute
+  MediaSectionRoute: typeof MediaSectionRoute
+  MembershipSectionRoute: typeof MembershipSectionRoute
+  MembershipRegisterRoute: typeof MembershipRegisterRoute
+  MembershipRenewRoute: typeof MembershipRenewRoute
+  ProgramsSlugRoute: typeof ProgramsSlugRoute
+  ChapterIndexRoute: typeof ChapterIndexRoute
   EventsIndexRoute: typeof EventsIndexRoute
-  InsightsIndexRoute: typeof InsightsIndexRoute
+  MediaIndexRoute: typeof MediaIndexRoute
+  MembershipIndexRoute: typeof MembershipIndexRoute
+  ProgramsIndexRoute: typeof ProgramsIndexRoute
+  MediaNewsSlugRoute: typeof MediaNewsSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -156,13 +299,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/about': {
-      id: '/about'
-      path: '/about'
-      fullPath: '/about'
-      preLoaderRoute: typeof AboutRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/contact': {
       id: '/contact'
       path: '/contact'
@@ -170,18 +306,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/leadership': {
-      id: '/leadership'
-      path: '/leadership'
-      fullPath: '/leadership'
-      preLoaderRoute: typeof LeadershipRouteImport
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/membership': {
-      id: '/membership'
-      path: '/membership'
-      fullPath: '/membership'
-      preLoaderRoute: typeof MembershipRouteImport
+    '/new-migrants': {
+      id: '/new-migrants'
+      path: '/new-migrants'
+      fullPath: '/new-migrants'
+      preLoaderRoute: typeof NewMigrantsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sponsorship': {
+      id: '/sponsorship'
+      path: '/sponsorship'
+      fullPath: '/sponsorship'
+      preLoaderRoute: typeof SponsorshipRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/chapter/': {
+      id: '/chapter/'
+      path: '/chapter'
+      fullPath: '/chapter/'
+      preLoaderRoute: typeof ChapterIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/chapter/$section': {
+      id: '/chapter/$section'
+      path: '/chapter/$section'
+      fullPath: '/chapter/$section'
+      preLoaderRoute: typeof ChapterSectionRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/events/': {
@@ -198,18 +369,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EventsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/insights/': {
-      id: '/insights/'
-      path: '/insights'
-      fullPath: '/insights/'
-      preLoaderRoute: typeof InsightsIndexRouteImport
+    '/media/': {
+      id: '/media/'
+      path: '/media'
+      fullPath: '/media/'
+      preLoaderRoute: typeof MediaIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/insights/$slug': {
-      id: '/insights/$slug'
-      path: '/insights/$slug'
-      fullPath: '/insights/$slug'
-      preLoaderRoute: typeof InsightsSlugRouteImport
+    '/media/$section': {
+      id: '/media/$section'
+      path: '/media/$section'
+      fullPath: '/media/$section'
+      preLoaderRoute: typeof MediaSectionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/membership/': {
+      id: '/membership/'
+      path: '/membership'
+      fullPath: '/membership/'
+      preLoaderRoute: typeof MembershipIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/membership/$section': {
+      id: '/membership/$section'
+      path: '/membership/$section'
+      fullPath: '/membership/$section'
+      preLoaderRoute: typeof MembershipSectionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/membership/register': {
+      id: '/membership/register'
+      path: '/membership/register'
+      fullPath: '/membership/register'
+      preLoaderRoute: typeof MembershipRegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/membership/renew': {
+      id: '/membership/renew'
+      path: '/membership/renew'
+      fullPath: '/membership/renew'
+      preLoaderRoute: typeof MembershipRenewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/programs/': {
+      id: '/programs/'
+      path: '/programs'
+      fullPath: '/programs/'
+      preLoaderRoute: typeof ProgramsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/programs/$slug': {
+      id: '/programs/$slug'
+      path: '/programs/$slug'
+      fullPath: '/programs/$slug'
+      preLoaderRoute: typeof ProgramsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/media/news/$slug': {
+      id: '/media/news/$slug'
+      path: '/media/news/$slug'
+      fullPath: '/media/news/$slug'
+      preLoaderRoute: typeof MediaNewsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -217,14 +437,25 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AboutRoute: AboutRoute,
   ContactRoute: ContactRoute,
-  LeadershipRoute: LeadershipRoute,
-  MembershipRoute: MembershipRoute,
+  LoginRoute: LoginRoute,
+  NewMigrantsRoute: NewMigrantsRoute,
+  PrivacyRoute: PrivacyRoute,
+  SponsorshipRoute: SponsorshipRoute,
+  TermsRoute: TermsRoute,
+  ChapterSectionRoute: ChapterSectionRoute,
   EventsSlugRoute: EventsSlugRoute,
-  InsightsSlugRoute: InsightsSlugRoute,
+  MediaSectionRoute: MediaSectionRoute,
+  MembershipSectionRoute: MembershipSectionRoute,
+  MembershipRegisterRoute: MembershipRegisterRoute,
+  MembershipRenewRoute: MembershipRenewRoute,
+  ProgramsSlugRoute: ProgramsSlugRoute,
+  ChapterIndexRoute: ChapterIndexRoute,
   EventsIndexRoute: EventsIndexRoute,
-  InsightsIndexRoute: InsightsIndexRoute,
+  MediaIndexRoute: MediaIndexRoute,
+  MembershipIndexRoute: MembershipIndexRoute,
+  ProgramsIndexRoute: ProgramsIndexRoute,
+  MediaNewsSlugRoute: MediaNewsSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

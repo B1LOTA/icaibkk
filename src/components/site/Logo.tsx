@@ -1,19 +1,19 @@
+import logoAsset from "@/assets/icai-logo.jpg.asset.json";
 import { site } from "@/config/site";
 import { cn } from "@/lib/utils";
 
-// Replaceable logo mark. Swap this SVG for the final brand asset.
-export function Logo({ className, light = true }: { className?: string; light?: boolean }) {
+// Official ICAI logo — shown unmodified on a white disc so its artwork stays intact.
+export function Logo({ className, size = "md", showName = true }: { className?: string; size?: "sm" | "md"; showName?: boolean }) {
   return (
     <span className={cn("flex items-center gap-3", className)}>
-      <svg viewBox="0 0 40 40" className="h-9 w-9 shrink-0" aria-hidden="true">
-        <rect x="1" y="1" width="38" height="38" fill="none" stroke="var(--copper)" strokeWidth="1.5" />
-        <text x="20" y="28" textAnchor="middle" fontFamily="Cormorant Garamond, serif" fontSize="24" fill="currentColor">
-          {site.monogram}
-        </text>
-      </svg>
-      <span className={cn("font-serif text-xl leading-none tracking-wide", light ? "text-primary-foreground" : "text-teal")}>
-        {site.name}
+      <span className={cn("shrink-0 overflow-hidden rounded-full bg-card", size === "md" ? "h-14 w-14 md:h-16 md:w-16" : "h-12 w-12")}>
+        <img src={logoAsset.url} alt="ICAI logo" width={200} height={200} className="h-full w-full object-contain" />
       </span>
+      {showName && (
+        <span className="font-serif text-lg leading-tight md:text-xl">
+          {site.name}
+        </span>
+      )}
     </span>
   );
 }
