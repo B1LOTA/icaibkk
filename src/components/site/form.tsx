@@ -7,10 +7,10 @@ export const fieldClass = "mt-1.5 w-full rounded-sm border border-input bg-card 
 
 export type FieldDef = {
   name: string; label: string; type?: string; required?: boolean; placeholder?: string; hint?: string;
-  options?: string[]; textarea?: boolean; pattern?: RegExp; patternMsg?: string; full?: boolean; autoComplete?: string; defaultValue?: string;
+  options?: string[]; textarea?: boolean; pattern?: RegExp; patternMsg?: string; full?: boolean; autoComplete?: string; defaultValue?: string | undefined;
 };
 
-export function Field({ f, error }: { f: FieldDef; error?: string }) {
+export function Field({ f, error }: { f: FieldDef; error?: string | undefined }) {
   const id = `f-${f.name}`;
   const desc = [f.hint && `${id}-hint`, error && `${id}-err`].filter(Boolean).join(" ") || undefined;
   const common = { id, name: f.name, "aria-invalid": !!error, "aria-describedby": desc, "aria-required": f.required, className: fieldClass, defaultValue: f.defaultValue };
@@ -108,14 +108,14 @@ export function SimpleForm({ fields, submitLabel, what, consent }: { fields: Fie
     <form noValidate onSubmit={onSubmit} className="bg-card p-6 shadow-card md:p-10">
       <ErrorSummary errors={errors} />
       <div className="grid gap-5 sm:grid-cols-2">{fields.map((f) => <Field key={f.name} f={f} error={errors[f.name]} />)}</div>
-      {consent && <ConsentBox name="consent" label={consent} error={errors.consent} />}
+      {consent && <ConsentBox name="consent" label={consent} error={errors["consent"]} />}
       <button type="submit" className="mt-8 inline-flex h-11 items-center rounded-sm bg-copper px-6 text-sm tracking-wide text-accent-foreground hover:bg-copper/90">{submitLabel}</button>
       {done && <div className="mt-6"><NotSentNotice what={what} /></div>}
     </form>
   );
 }
 
-export function ConsentBox({ name, label, error }: { name: string; label: ReactNode; error?: string }) {
+export function ConsentBox({ name, label, error }: { name: string; label: ReactNode; error?: string | undefined }) {
   return (
     <div className="mt-6">
       <label className="flex items-start gap-3 text-sm">

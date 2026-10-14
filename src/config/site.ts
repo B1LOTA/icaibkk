@@ -16,7 +16,7 @@ export const site = {
   social: [] as { label: string; href: string }[],
 };
 
-export type NavChild = { to: string; label: string; search?: Record<string, string> };
+export type NavChild = { to: string; label: string; search?: Record<string, string> | undefined };
 export type NavItem = { label: string; to: string; children?: NavChild[] };
 
 export const nav: NavItem[] = [

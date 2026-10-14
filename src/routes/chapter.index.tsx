@@ -10,7 +10,7 @@ export const Route = createFileRoute("/chapter/")({
       <PageHero eyebrow="The Chapter" title="The Thai (Bangkok) Chapter of ICAI" intro="Connecting ICAI members who live and work in Thailand." />
       <SubPageLayout base="/chapter" sections={chapterSections} current="about">
         <h2 className="text-4xl text-teal">About the Chapter</h2>
-        <SectionBody section={chapterSections[0]} />
+        <SectionBody section={chapterSections[0]!} />
       </SubPageLayout>
       <CtaBand />
     </>

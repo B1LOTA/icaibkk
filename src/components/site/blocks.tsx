@@ -35,7 +35,7 @@ export function SectionHeading({ eyebrow, title, intro, align = "left", light, a
   );
 }
 
-export function TextLink({ children, to, search, light }: { children: ReactNode; to: string; search?: Record<string, string>; light?: boolean }) {
+export function TextLink({ children, to, search, light }: { children: ReactNode; to: string; search?: Record<string, string> | undefined; light?: boolean }) {
   return (
     <NavLink to={to} search={search} className={cn("group inline-flex items-center gap-2 text-sm font-semibold tracking-wide", light ? "text-primary-foreground" : "text-teal")}>
       {children}

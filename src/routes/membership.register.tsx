@@ -49,7 +49,7 @@ function Register() {
             <FieldGroup key={g.title} title={g.title}>{g.fields.map((f) => <Field key={f.name} f={f} error={errors[f.name]} />)}</FieldGroup>
           ))}
           <div>
-            <ConsentBox name="consent" error={errors.consent} label={<>I agree to the <Link to="/terms" className="underline">Terms of Use</Link> and <Link to="/privacy" className="underline">Privacy Policy</Link> (drafts pending chapter approval).</>} />
+            <ConsentBox name="consent" error={errors["consent"]} label={<>I agree to the <Link to="/terms" className="underline">Terms of Use</Link> and <Link to="/privacy" className="underline">Privacy Policy</Link> (drafts pending chapter approval).</>} />
             <button type="submit" className="mt-8 inline-flex h-11 items-center rounded-sm bg-copper px-6 text-sm tracking-wide text-accent-foreground hover:bg-copper/90">Check & continue</button>
             {done && <div className="mt-6"><NotSentNotice what="registration" /></div>}
           </div>

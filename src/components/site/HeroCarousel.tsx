@@ -49,7 +49,7 @@ export function HeroCarousel() {
       </div>
       <div className="absolute inset-x-0 bottom-0">
         <div className="container-page flex items-center justify-between gap-4 pb-6 text-xs">
-          <p className="text-primary-foreground/70" aria-live="polite">{slides[i].caption}</p>
+          <p className="text-primary-foreground/70" aria-live="polite">{slides[i]?.caption}</p>
           <div className="flex items-center gap-2">
             <button onClick={() => go(-1)} aria-label="Previous slide" className="flex h-9 w-9 items-center justify-center rounded-full border border-primary-foreground/30 hover:border-copper"><ChevronLeft className="h-4 w-4" /></button>
             <div className="flex gap-1.5 px-1">
