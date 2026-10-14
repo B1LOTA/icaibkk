@@ -148,8 +148,8 @@ export function EmptyState({ text }: { text: string }) {
 // Shared layout for sub-pages: side navigation + content.
 export function SubPageLayout({ base, sections, current, children }: { base: string; sections: { slug: string; label: string }[]; current?: string; children: ReactNode }) {
   return (
-    <div className="container-page grid gap-12 py-16 lg:grid-cols-[16rem_1fr]">
-      <nav aria-label="Section" className="lg:sticky lg:top-48 lg:self-start">
+    <div className="container-page grid grid-cols-1 gap-10 py-12 md:py-16 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-12">
+      <nav aria-label="Section" className="min-w-0 lg:sticky lg:top-48 lg:self-start">
         <ul className="flex gap-2 overflow-x-auto border-b border-border pb-3 lg:flex-col lg:gap-0 lg:border-b-0 lg:border-l lg:pb-0">
           {sections.map((s) => (
             <li key={s.slug} className="shrink-0">
