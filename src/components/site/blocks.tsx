@@ -62,7 +62,9 @@ export function EventCard({ event }: { event: EventItem }) {
           <li className="flex items-center gap-2"><MapPin className="h-3.5 w-3.5 text-copper" />{event.location}</li>
         </ul>
         <div className="mt-auto pt-6">
-          <TextLink to="/events/$slug" params={{ slug: event.slug }}>View details</TextLink>
+          <Link to="/events/$slug" params={{ slug: event.slug }} className="group inline-flex items-center gap-2 text-sm font-semibold tracking-wide text-teal">
+            View details <ArrowRight className="h-4 w-4 text-copper transition-transform group-hover:translate-x-1" />
+          </Link>
         </div>
       </div>
     </article>

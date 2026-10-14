@@ -91,7 +91,7 @@ function Contact() {
   );
 }
 
-function Field({ label, name, type = "text", error, defaultValue }: { label: string; name: string; type?: string; error?: string; defaultValue?: string }) {
+function Field({ label, name, type = "text", error, defaultValue }: { label: string; name: string; type?: string; error?: string | undefined; defaultValue?: string | undefined }) {
   return (
     <div>
       <label htmlFor={name} className="text-sm font-medium">{label}</label>
