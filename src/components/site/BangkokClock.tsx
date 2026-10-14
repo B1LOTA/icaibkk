@@ -9,7 +9,8 @@ export function BangkokClock({ className }: { className?: string }) {
     const id = setInterval(() => setNow(new Date()), 1000);
     return () => clearInterval(id);
   }, []);
-  const locale = typeof navigator !== "undefined" ? navigator.language : "en-GB";
+  let locale: string | undefined;
+  try { locale = Intl.getCanonicalLocales(navigator.language)[0]; } catch { locale = undefined; }
   const date = now?.toLocaleDateString(locale, { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Bangkok" });
   const time = now?.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit", second: "2-digit", timeZone: "Asia/Bangkok" });
   return (
