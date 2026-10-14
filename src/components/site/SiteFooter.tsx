@@ -33,6 +33,17 @@ export function SiteFooter() {
           <p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
           <p>Independent organisation. Not affiliated with any other professional body.</p>
         </div>
+        <div className="container-page pb-6 pt-4 text-center text-[0.7rem] tracking-wide text-primary-foreground/45">
+          Engineered by{" "}
+          <a
+            href="https://thetaworks.in/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-copper/80 underline-offset-4 transition-colors hover:text-copper hover:underline"
+          >
+            Theta Works
+          </a>
+        </div>
       </div>
     </footer>
   );
