@@ -34,7 +34,7 @@ export function HeroCarousel() {
           className={cn("absolute inset-0 -z-20 h-full w-full object-cover transition-opacity duration-[1800ms] ease-in-out motion-reduce:transition-none", idx === i ? "opacity-100" : "opacity-0")} />
       ))}
       <div className="absolute inset-0 -z-10 bg-hero-overlay" />
-      <div className="container-page flex min-h-[80vh] flex-col justify-center pb-28 pt-16 sm:py-24">
+      <div className="container-page flex min-h-[80vh] flex-col justify-center pb-36 pt-16 sm:py-24">
         <p className="eyebrow">Thai (Bangkok) Chapter of ICAI</p>
         <h1 className="mt-6 max-w-3xl text-4xl leading-[1.05] break-words sm:text-5xl md:text-7xl">
           Connecting Chartered Accountants <em className="text-copper">in Thailand</em>
@@ -48,8 +48,8 @@ export function HeroCarousel() {
         </div>
       </div>
       <div className="absolute inset-x-0 bottom-0">
-        <div className="container-page flex items-center justify-between gap-4 pb-6 text-xs">
-          <p className="min-w-0 truncate text-primary-foreground/70" aria-live="polite">{slides[i]?.caption}</p>
+        <div className="container-page flex flex-col items-start gap-2 pb-5 text-xs sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:pb-6">
+          <p className="min-w-0 text-primary-foreground/70 sm:truncate" aria-live="polite">{slides[i]?.caption}</p>
           <div className="flex shrink-0 items-center gap-2">
             <button onClick={() => go(-1)} aria-label="Previous slide" className="flex h-11 w-11 items-center justify-center rounded-full border border-primary-foreground/30 hover:border-copper"><ChevronLeft className="h-4 w-4" /></button>
             <div className="flex gap-1.5 px-1">
