@@ -72,7 +72,7 @@ function Home() {
         <div className="container-page">
           <SectionHeading eyebrow="Insights & announcements" title="Latest from the Institute." action={<TextLink to="/insights">All insights</TextLink>} />
           <div className="grid gap-6 lg:grid-cols-3">
-            <div className="lg:row-span-2"><ArticleCard article={lead} feature /></div>
+            {lead && <div className="lg:row-span-2"><ArticleCard article={lead} feature /></div>}
             {rest.slice(0, 4).map((a) => <ArticleCard key={a.slug} article={a} />)}
           </div>
         </div>
