@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { events, heroSlides } from "@/content/data";
+import { events, heroSlides, homepageHeroSlides, images } from "@/content/data";
 import aiFlyer from "@/assets/ai-workshop-flyer.jpg.asset.json";
 import aiPhotos from "@/assets/ai-workshop-photos.jpg.asset.json";
 import bollywoodFlyer from "@/assets/bollywood-flyer.jpg.asset.json";
@@ -11,6 +11,10 @@ import insuranceFlyer from "@/assets/insurance-flyer.jpg.asset.json";
 import insurancePhotos from "@/assets/insurance-photos.jpg.asset.json";
 
 describe("uploaded event images", () => {
+  it("opens the homepage with Bangkok followed by all nine event images", () => {
+    expect(homepageHeroSlides.map((s) => s.src)).toEqual([images.bangkok.src, ...heroSlides.map((s) => s.src)]);
+    expect(new Set(homepageHeroSlides.map((s) => s.src)).size).toBe(10);
+  });
   it("uses exactly the nine uploads in the slideshow, without duplicates", () => {
     expect(heroSlides.map((s) => s.src)).toEqual([aiPhotos.url, aiFlyer.url, bollywoodPhotos.url, bollywoodFlyer.url, inheritanceFlyer.url, diwaliPhotos.url, diwaliFlyer.url, insurancePhotos.url, insuranceFlyer.url]);
     expect(new Set(heroSlides.map((s) => s.src)).size).toBe(9);

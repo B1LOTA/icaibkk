@@ -31,6 +31,12 @@ export const heroSlides: EventImage[] = [
   { src: eventAsset8.url, w: 731, h: 1024, alt: "Navigating Risk with Insurance Strategies — official event flyer", caption: "Navigating Risk with Insurance Strategies — Official event flyer" },
 ];
 
+// Keep the event image indices unchanged; the homepage has its own opening slide.
+export const homepageHeroSlides: EventImage[] = [
+  { ...images.bangkok, caption: images.bangkok.alt },
+  ...heroSlides,
+];
+
 export const benefits = [
   { icon: Users, title: "Professional networking", text: "Meet fellow Chartered Accountants and finance professionals working across Thailand." },
   { icon: BookOpen, title: "Knowledge sharing", text: "Exchange practical insight on accounting, tax, audit and business developments." },

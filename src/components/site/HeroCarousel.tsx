@@ -3,7 +3,7 @@ import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
-import { heroSlides } from "@/content/data";
+import { homepageHeroSlides as heroSlides } from "@/content/data";
 
 export function HeroCarousel() {
   const [index, setIndex] = useState(0);
