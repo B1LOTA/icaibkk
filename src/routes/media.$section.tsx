@@ -1,7 +1,19 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { ArticleCard, PageHero, SectionBody, SubPageLayout } from "@/components/site/blocks";
-import { articles, mediaSections } from "@/content/data";
+import { articles, heroSlides, mediaSections } from "@/content/data";
 import { seo } from "@/lib/seo";
+
+const galleryNames = [
+  "Curious About AI Beyond ChatGPT EVENT PHOTOGRAPHS",
+  "Curious About AI Beyond ChatGPT OFFICIAL EVENT FLAYER",
+  "Bollywood Jamming EVENT PHOTOGRAPHS",
+  "Bollywood Jamming OFFICIAL EVENT FLAYER",
+  "Inheritance and Succession Planning OFFICIAL EVENT FLAYER",
+  "Diwali Dhoom 2024 EVENT PHOTOGRAPHS",
+  "Diwali Dhoom 2024 OFFICIAL EVENT FLYER",
+  "Navigating Risk with Insurance Strategies EVENT PHOTOGRAPHS",
+  "Navigating Risk with Insurance Strategies OFFICIAL EVENT FLYER",
+];
 
 export const Route = createFileRoute("/media/$section")({
   loader: ({ params }) => {
@@ -23,7 +35,26 @@ function Page() {
         <SectionBody section={section}>
           {section.slug === "news" && <div className="grid gap-6 md:grid-cols-2">{articles.map((a) => <ArticleCard key={a.slug} article={a} />)}</div>}
           {section.slug === "newsletters" && <div className="mt-8 grid gap-6 md:grid-cols-2">{articles.filter((a) => a.category === "Newsletters").map((a) => <ArticleCard key={a.slug} article={a} />)}</div>}
-          {section.slug === "gallery" && <p className="mt-8 text-sm text-muted-foreground">Approved chapter photographs will be added when available.</p>}
+          {section.slug === "gallery" && (
+            <div className="mt-8 grid gap-6 md:grid-cols-2">
+              {heroSlides.map((image, index) => (
+                <figure key={image.src} className="min-w-0 overflow-hidden border border-border bg-card shadow-card">
+                  <img
+                    src={image.src}
+                    alt={galleryNames[index] ?? image.alt}
+                    width={image.w}
+                    height={image.h}
+                    loading={index === 0 ? "eager" : "lazy"}
+                    fetchPriority={index === 0 ? "high" : "auto"}
+                    className="aspect-[4/3] w-full object-contain"
+                  />
+                  <figcaption className="border-t border-border px-4 py-3 text-sm text-muted-foreground">
+                    {galleryNames[index] ?? image.caption}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          )}
         </SectionBody>
       </SubPageLayout>
     </>
