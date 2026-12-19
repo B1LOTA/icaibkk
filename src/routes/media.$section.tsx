@@ -38,7 +38,14 @@ function Page() {
           {section.slug === "gallery" && (
             <div className="mt-8 grid gap-6 md:grid-cols-2">
               {heroSlides.map((image, index) => (
-                <figure key={image.src} className="min-w-0 overflow-hidden border border-border bg-card shadow-card">
+                <a
+                  key={image.src}
+                  href={image.src}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Open ${galleryNames[index] ?? image.alt} in a new tab`}
+                  className="block min-w-0 overflow-hidden border border-border bg-card shadow-card focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                >
                   <img
                     src={image.src}
                     alt={galleryNames[index] ?? image.alt}
@@ -48,10 +55,7 @@ function Page() {
                     fetchPriority={index === 0 ? "high" : "auto"}
                     className="aspect-[4/3] w-full object-contain"
                   />
-                  <figcaption className="border-t border-border px-4 py-3 text-sm text-muted-foreground">
-                    {galleryNames[index] ?? image.caption}
-                  </figcaption>
-                </figure>
+                </a>
               ))}
             </div>
           )}
