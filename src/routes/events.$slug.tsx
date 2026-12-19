@@ -30,7 +30,20 @@ function EventPage() {
         </div>
       </div>
       <div className="container-page grid gap-12 py-16 lg:grid-cols-[1fr_22rem]">
-        <div className="max-w-2xl space-y-5 leading-relaxed">{event.body.map((p, i) => <p key={i}>{p}</p>)}</div>
+        <div className="min-w-0 max-w-2xl space-y-5 leading-relaxed">
+          {event.flyer && <figure className="mb-8">
+            <img src={event.flyer.src} alt={event.flyer.alt} width={event.flyer.w} height={event.flyer.h} fetchPriority="high" className="h-auto w-full shadow-card" />
+            <figcaption className="mt-3 text-xs text-muted-foreground">Official event flyer</figcaption>
+          </figure>}
+          {event.body.map((p, i) => <p key={i}>{p}</p>)}
+          {!!event.photographs?.length && <section aria-label="Event photographs" className="pt-8">
+            <h2 className="mb-6 text-3xl text-teal">Event photographs</h2>
+            <div className="space-y-6">{event.photographs.map((photo) => <figure key={photo.src}>
+              <img src={photo.src} alt={photo.alt} width={photo.w} height={photo.h} loading="lazy" className="h-auto w-full shadow-card" />
+              <figcaption className="mt-3 text-xs text-muted-foreground">{photo.caption}</figcaption>
+            </figure>)}</div>
+          </section>}
+        </div>
         <aside className="h-fit space-y-6 border-t-2 border-copper bg-card p-7 shadow-card">
           <ul className="space-y-3 text-sm">
             <li className="flex gap-3"><Calendar className="h-4 w-4 text-copper" aria-hidden />{formatDate(event.date, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</li>

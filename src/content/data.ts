@@ -2,10 +2,34 @@
 // chapter-approved information before going live.
 import { BookOpen, CalendarHeart, GraduationCap, Handshake, Library, Users } from "lucide-react";
 import bangkokImg from "@/assets/hero-bangkok.jpg";
+import eventAsset0 from "@/assets/ai-workshop-photos.jpg.asset.json";
+import eventAsset1 from "@/assets/ai-workshop-flyer.jpg.asset.json";
+import eventAsset2 from "@/assets/bollywood-photos.jpg.asset.json";
+import eventAsset3 from "@/assets/bollywood-flyer.jpg.asset.json";
+import eventAsset4 from "@/assets/inheritance-flyer.jpg.asset.json";
+import eventAsset5 from "@/assets/diwali-photos.jpg.asset.json";
+import eventAsset6 from "@/assets/diwali-flyer.jpg.asset.json";
+import eventAsset7 from "@/assets/insurance-photos.jpg.asset.json";
+import eventAsset8 from "@/assets/insurance-flyer.jpg.asset.json";
+
 
 export const images = {
   bangkok: { src: bangkokImg, w: 1920, h: 1088, alt: "Bangkok skyline at dusk across the Chao Phraya River" },
 };
+
+export type EventImage = { src: string; w: number; h: number; alt: string; caption: string };
+
+export const heroSlides: EventImage[] = [
+  { src: eventAsset0.url, w: 1024, h: 611, alt: "Curious About AI Beyond ChatGPT — event photographs", caption: "Curious About AI Beyond ChatGPT — Event photographs" },
+  { src: eventAsset1.url, w: 723, h: 1024, alt: "Curious About AI Beyond ChatGPT — official event flyer", caption: "Curious About AI Beyond ChatGPT — Official event flyer" },
+  { src: eventAsset2.url, w: 1024, h: 579, alt: "Bollywood Jamming — event photographs", caption: "Bollywood Jamming — Event photographs" },
+  { src: eventAsset3.url, w: 723, h: 1024, alt: "Bollywood Jamming — official event flyer", caption: "Bollywood Jamming — Official event flyer" },
+  { src: eventAsset4.url, w: 723, h: 1024, alt: "Inheritance and Succession Planning — official event flyer", caption: "Inheritance and Succession Planning — Official event flyer" },
+  { src: eventAsset5.url, w: 1024, h: 575, alt: "Diwali Dhoom 2024 — event photographs", caption: "Diwali Dhoom 2024 — Event photographs" },
+  { src: eventAsset6.url, w: 1024, h: 726, alt: "Diwali Dhoom 2024 — official event flyer", caption: "Diwali Dhoom 2024 — Official event flyer" },
+  { src: eventAsset7.url, w: 1024, h: 830, alt: "Navigating Risk with Insurance Strategies — event photographs", caption: "Navigating Risk with Insurance Strategies — Event photographs" },
+  { src: eventAsset8.url, w: 731, h: 1024, alt: "Navigating Risk with Insurance Strategies — official event flyer", caption: "Navigating Risk with Insurance Strategies — Official event flyer" },
+];
 
 export const benefits = [
   { icon: Users, title: "Professional networking", text: "Meet fellow Chartered Accountants and finance professionals working across Thailand." },
@@ -20,12 +44,14 @@ export type EventCategory = "Professional Development" | "Technical Seminar" | "
 export type EventItem = {
   slug: string; title: string; date: string; time: string; location: string; format: "In person" | "Online" | "Hybrid";
   category: EventCategory; summary: string; body: string[];
+  flyer?: EventImage | undefined; photographs?: EventImage[] | undefined;
 };
 
 // Events from the chapter's Annual Chapter Activity & Event Handout (FY 2024–25 and FY 2025–26).
 // Only facts stated in the handout are recorded; an empty time or location means the handout gives none.
 export const events: EventItem[] = [
   {
+    flyer: heroSlides[8], photographs: heroSlides.slice(7, 8),
     slug: "navigating-risk-insurance-strategies-chaz", title: "Navigating Risk with Insurance Strategies (by CHAZ)", date: "2024-08-06", time: "6:30 PM Onwards (Followed by Dinner)", location: "ITCC, No. 13, Sathorn Soi 1, Sathorn, Bangkok", format: "In person", category: "Professional Development",
     summary: "Navigating Risk with Insurance Strategies, co-sponsored by CHAZ.",
     body: [
@@ -34,6 +60,7 @@ export const events: EventItem[] = [
     ],
   },
   {
+    flyer: heroSlides[6], photographs: heroSlides.slice(5, 6),
     slug: "diwali-dhoom-2024", title: "Diwali Dhoom 2024 — Chapter Festive Celebration", date: "2024-10-06", time: "11:30 AM – 3:30 PM", location: "Amari Bangkok, Pratunam", format: "In person", category: "Social",
     summary: "Diwali Dhoom 2024 — Chapter Festive Celebration.",
     body: [
@@ -72,6 +99,7 @@ export const events: EventItem[] = [
     ],
   },
   {
+    flyer: heroSlides[4],
     slug: "inheritance-succession-planning-2026", title: "Inheritance and Succession Planning (India – Thailand Perspectives)", date: "2026-02-17", time: "6:00 PM Onwards (Followed by Dinner)", location: "ITCC, Sathorn, Bangkok", format: "In person", category: "Technical Seminar",
     summary: "Inheritance and Succession Planning (India – Thailand Perspectives).",
     body: [
@@ -83,6 +111,7 @@ export const events: EventItem[] = [
     ],
   },
   {
+    flyer: heroSlides[3], photographs: heroSlides.slice(2, 3),
     slug: "bollywood-jamming-2026", title: "Bollywood Jamming — Musical Evening with Family", date: "2026-05-16", time: "5:00 – 8:00 PM", location: "Jashn Bangkok, Level B, President Tower Arcade, Phloen Chit Rd", format: "In person", category: "Social",
     summary: "Bollywood Jamming — Musical Evening with Family.",
     body: [
@@ -91,6 +120,7 @@ export const events: EventItem[] = [
     ],
   },
   {
+    flyer: heroSlides[1], photographs: heroSlides.slice(0, 1),
     slug: "hands-on-ai-workshop-2026", title: "Curious About AI Beyond ChatGPT? — Hands-on AI Workshop", date: "2026-06-06", time: "9:30 AM – 12:30 PM", location: "ITCC, Sathorn, Bangkok", format: "In person", category: "Professional Development",
     summary: "Curious About AI Beyond ChatGPT? — Hands-on AI Workshop.",
     body: [
