@@ -1,5 +1,5 @@
-// Centralised chapter content. Items marked `placeholder` or `illustrative`
-// must be replaced with chapter-approved information before going live.
+// Centralised chapter content. Items marked `placeholder` must be replaced with
+// chapter-approved information before going live.
 import { BookOpen, CalendarHeart, GraduationCap, Handshake, Library, Users } from "lucide-react";
 import bangkokImg from "@/assets/hero-bangkok.jpg";
 import networkingImg from "@/assets/hero-networking.jpg";
@@ -25,15 +25,85 @@ export const benefits = [
 export type EventCategory = "Professional Development" | "Technical Seminar" | "Networking" | "Social";
 export type EventItem = {
   slug: string; title: string; date: string; time: string; location: string; format: "In person" | "Online" | "Hybrid";
-  category: EventCategory; summary: string; body: string[]; image: keyof typeof images;
+  category: EventCategory; summary: string; body: string[];
 };
 
-// ILLUSTRATIVE sample events — not confirmed. Replace with chapter-approved events.
+// Events from the chapter's Annual Chapter Activity & Event Handout (FY 2024–25 and FY 2025–26).
+// Only facts stated in the handout are recorded; an empty time or location means the handout gives none.
 export const events: EventItem[] = [
-  { slug: "sample-cpd-session", title: "Sample CPD Learning Session", date: "2026-11-21", time: "18:30 – 20:30 ICT", location: "Bangkok — venue to be confirmed", format: "In person", category: "Professional Development", image: "conference", summary: "An illustrative example of how a continuing professional development session will appear.", body: ["This is a sample listing used to demonstrate the events layout.", "Topic, speakers, CPE eligibility and registration details will be published only once confirmed by the chapter."] },
-  { slug: "sample-technical-webinar", title: "Sample Technical Update Webinar", date: "2026-12-05", time: "12:00 – 13:00 ICT", location: "Online", format: "Online", category: "Technical Seminar", image: "bangkok", summary: "An illustrative online technical briefing listing.", body: ["This is a sample listing used to demonstrate the events layout.", "Details will be announced by the chapter."] },
-  { slug: "sample-members-networking-evening", title: "Sample Members' Networking Evening", date: "2026-12-12", time: "19:00 – 21:30 ICT", location: "Bangkok — venue to be confirmed", format: "In person", category: "Networking", image: "networking", summary: "An illustrative networking evening listing for members and guests.", body: ["This is a sample listing used to demonstrate the events layout.", "Date, venue and registration will be confirmed by the chapter."] },
-  { slug: "sample-community-gathering", title: "Sample Community Gathering", date: "2026-08-30", time: "17:00 – 20:00 ICT", location: "Bangkok", format: "In person", category: "Social", image: "networking", summary: "An illustrative past event listing.", body: ["This sample shows how past events will be archived.", "Approved photographs and highlights can be added here."] },
+  {
+    slug: "navigating-risk-insurance-strategies-chaz", title: "Navigating Risk with Insurance Strategies (by CHAZ)", date: "2024-08-06", time: "6:30 PM Onwards (Followed by Dinner)", location: "ITCC, No. 13, Sathorn Soi 1, Sathorn, Bangkok", format: "In person", category: "Professional Development",
+    summary: "Navigating Risk with Insurance Strategies, co-sponsored by CHAZ.",
+    body: [
+      "Navigating Risk with Insurance Strategies (Co-Sponsored by CHAZ).",
+      "Date: 6 August 2024. Time: 6:30 PM Onwards (Followed by Dinner). Venue: ITCC, No. 13, Sathorn Soi 1, Sathorn, Bangkok.",
+    ],
+  },
+  {
+    slug: "diwali-dhoom-2024", title: "Diwali Dhoom 2024 — Chapter Festive Celebration", date: "2024-10-06", time: "11:30 AM – 3:30 PM", location: "Amari Bangkok, Pratunam", format: "In person", category: "Social",
+    summary: "Diwali Dhoom 2024 — Chapter Festive Celebration.",
+    body: [
+      "Diwali Dhoom 2024 — Chapter Festive Celebration.",
+      "Date: 6 October 2024 (Sunday). Time: 11:30 AM – 3:30 PM. Venue: Amari Bangkok, Pratunam.",
+    ],
+  },
+  {
+    slug: "ai-knowledge-session-2024", title: "Artificial Intelligence (AI) Knowledge Session", date: "2024-11-23", time: "", location: "", format: "In person", category: "Technical Seminar",
+    summary: "Artificial Intelligence (AI) Knowledge Session — Continuing Professional Education (CPE) & Technology Session.",
+    body: [
+      "Artificial Intelligence (AI) Knowledge Session.",
+      "Date: 23 November 2024. Category: Continuing Professional Education (CPE) & Technology Session.",
+      "Focus Area: Practical applications of Artificial Intelligence in accounting, audit, finance, and business workflows.",
+      "Audience: ICAI Thailand (Bangkok) Chapter members and finance professionals.",
+    ],
+  },
+  {
+    slug: "taxation-regulatory-update-2025", title: "Taxation & Regulatory Update Session", date: "2025-02-17", time: "", location: "", format: "In person", category: "Technical Seminar",
+    summary: "Taxation & Regulatory Update Session — Technical & Regulatory Knowledge Session.",
+    body: [
+      "Taxation & Regulatory Update Session.",
+      "Date: 17 February 2025. Category: Technical & Regulatory Knowledge Session.",
+      "Focus Area: Key direct and international tax updates, regulatory developments, and compliance insights.",
+      "Audience: ICAI Thailand (Bangkok) Chapter members and corporate finance leaders.",
+    ],
+  },
+  {
+    slug: "funminton-2025", title: "Funminton — Chapter Sports & Fellowship Event", date: "2025-07-24", time: "", location: "", format: "In person", category: "Social",
+    summary: "Funminton — Chapter Sports & Fellowship Event.",
+    body: [
+      "Funminton — Chapter Sports & Fellowship Event.",
+      "Date: 24 July 2025. Category: Sports, Wellness & Member Networking.",
+      "Focus Area: Friendly badminton matches, active wellness, and informal fellowship among chapter members.",
+      "Audience: ICAI Thailand (Bangkok) Chapter members and families.",
+    ],
+  },
+  {
+    slug: "inheritance-succession-planning-2026", title: "Inheritance and Succession Planning (India – Thailand Perspectives)", date: "2026-02-17", time: "6:00 PM Onwards (Followed by Dinner)", location: "ITCC, Sathorn, Bangkok", format: "In person", category: "Technical Seminar",
+    summary: "Inheritance and Succession Planning (India – Thailand Perspectives).",
+    body: [
+      "Inheritance and Succession Planning (India – Thailand Perspectives).",
+      "Date: 17 February 2026. Time: 6:00 PM Onwards (Followed by Dinner). Venue: ITCC, Sathorn, Bangkok.",
+      "Co-Organizers: ICAI Bangkok Chapter & India-Thai Chamber of Commerce (ITCC).",
+      "Speakers: Shabnam Shaikh (Partner, Khaitan & Co. India) & Nopporn Charoenkitraj (Partner, Baker & McKenzie Ltd).",
+      "Key Topics: Indian legal, tax & FEMA rules; cross-border wealth & trust structuring; Thai inheritance considerations.",
+    ],
+  },
+  {
+    slug: "bollywood-jamming-2026", title: "Bollywood Jamming — Musical Evening with Family", date: "2026-05-16", time: "5:00 – 8:00 PM", location: "Jashn Bangkok, Level B, President Tower Arcade, Phloen Chit Rd", format: "In person", category: "Social",
+    summary: "Bollywood Jamming — Musical Evening with Family.",
+    body: [
+      "Bollywood Jamming — Musical Evening with Family.",
+      "Date: 16 May 2026. Time: 5:00 – 8:00 PM. Venue: Jashn Bangkok, Level B, President Tower Arcade, Phloen Chit Rd.",
+    ],
+  },
+  {
+    slug: "hands-on-ai-workshop-2026", title: "Curious About AI Beyond ChatGPT? — Hands-on AI Workshop", date: "2026-06-06", time: "9:30 AM – 12:30 PM", location: "ITCC, Sathorn, Bangkok", format: "In person", category: "Professional Development",
+    summary: "Curious About AI Beyond ChatGPT? — Hands-on AI Workshop.",
+    body: [
+      "Curious About AI Beyond ChatGPT? — Hands-on AI Workshop.",
+      "Date: 6 June 2026 (Saturday). Time: 9:30 AM – 12:30 PM. Venue: ITCC, Sathorn, Bangkok.",
+    ],
+  },
 ];
 export const eventCategories: EventCategory[] = ["Professional Development", "Technical Seminar", "Networking", "Social"];
 
@@ -91,6 +161,13 @@ export const mediaSections: Section[] = [
   { slug: "publications", label: "Publications & Downloads", title: "Publications & Downloads", intro: "Resources and documents for members.", placeholder: true, body: ["Approved publications and downloads will be listed here."] },
   { slug: "highlights", label: "Event Highlights", title: "Event Highlights", intro: "Highlights from past chapter events.", placeholder: true, body: ["Highlights will be added with approved photographs after events take place."] },
 ];
+
+// Membership collections exactly as stated in the chapter's handout.
+export const membershipFigures = [
+  { year: "FY 2024–25", members: 64, amount: "THB 128,000" },
+  { year: "FY 2025–26", members: 16, amount: "THB 32,000" },
+];
+export const membershipFiguresNote = "Figures represent annual membership collections recorded separately for each financial year.";
 
 export const gallery = [
   { ...images.members, caption: "Members of the Thai (Bangkok) Chapter of ICAI" },

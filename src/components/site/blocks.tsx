@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, Calendar, ExternalLink, MapPin, MonitorSmartphone, User } from "lucide-react";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import { formatDate, images, people, type Article, type EventItem, type Person, type Section } from "@/content/data";
+import { formatDate, isUpcoming, people, type Article, type EventItem, type Person, type Section } from "@/content/data";
 import { Button } from "@/components/ui/button";
 import { NavLink } from "./NavLink";
 
@@ -49,27 +49,23 @@ export function PlaceholderTag({ children = "Placeholder" }: { children?: ReactN
 }
 
 export function EventCard({ event }: { event: EventItem }) {
-  const img = images[event.image];
+  const upcoming = isUpcoming(event);
   return (
-    <article className="group flex flex-col border border-border bg-card shadow-card">
-      <div className="relative aspect-[16/9] overflow-hidden bg-muted">
-        <img src={img.src} alt="" width={img.w} height={img.h} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
-        <span className="absolute left-3 top-3 bg-card px-2 py-0.5 text-[0.65rem] uppercase tracking-widest text-copper">Illustrative sample</span>
-      </div>
+    <article className="group flex flex-col border-t-2 border-copper bg-card shadow-card">
       <div className="flex flex-1 flex-col p-6">
         <span className="eyebrow">{event.category}</span>
         <h3 className="mt-3 text-2xl text-teal">{event.title}</h3>
         <ul className="mt-4 space-y-1.5 text-xs text-muted-foreground">
-          <li className="flex items-center gap-2"><Calendar className="h-3.5 w-3.5 text-copper" aria-hidden />{formatDate(event.date)} · {event.time}</li>
-          <li className="flex items-center gap-2"><MapPin className="h-3.5 w-3.5 text-copper" aria-hidden />{event.location}</li>
-          <li className="flex items-center gap-2"><MonitorSmartphone className="h-3.5 w-3.5 text-copper" aria-hidden />{event.format}</li>
+          <li className="flex items-start gap-2"><Calendar className="mt-0.5 h-3.5 w-3.5 shrink-0 text-copper" aria-hidden /><span>{formatDate(event.date)}{event.time && ` · ${event.time}`}</span></li>
+          {event.location && <li className="flex items-start gap-2"><MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-copper" aria-hidden /><span>{event.location}</span></li>}
+          <li className="flex items-start gap-2"><MonitorSmartphone className="mt-0.5 h-3.5 w-3.5 shrink-0 text-copper" aria-hidden /><span>{event.format}</span></li>
         </ul>
         <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{event.summary}</p>
         <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-6">
           <Link to="/events/$slug" params={{ slug: event.slug }} className="group/l inline-flex items-center gap-2 text-sm font-semibold tracking-wide text-teal">
             Details <ArrowRight className="h-4 w-4 text-copper transition-transform group-hover/l:translate-x-1" />
           </Link>
-          <Button asChild size="sm" variant="copper" className="rounded-sm"><Link to="/events/$slug" params={{ slug: event.slug }} hash="register">Register interest</Link></Button>
+          {upcoming && <Button asChild size="sm" variant="copper" className="rounded-sm"><Link to="/events/$slug" params={{ slug: event.slug }} hash="register">Register interest</Link></Button>}
         </div>
       </div>
     </article>

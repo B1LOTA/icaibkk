@@ -10,7 +10,7 @@ export const Route = createFileRoute("/terms")({
       <div className="container-page max-w-3xl space-y-5 py-16 leading-relaxed">
         <PlaceholderTag>Draft — pending chapter approval</PlaceholderTag>
         <p>The chapter's approved terms of use will be published here.</p>
-        <p>Content on this website is provided for general information. Sample events and placeholder content are illustrative only.</p>
+        <p>Content on this website is provided for general information. Placeholder content is illustrative only.</p>
       </div>
     </>
   ),

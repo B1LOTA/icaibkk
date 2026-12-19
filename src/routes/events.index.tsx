@@ -25,7 +25,7 @@ function Events() {
     .sort((a, b) => (view === "past" ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date)));
   return (
     <>
-      <PageHero eyebrow="Events" title={view === "past" ? "Past Events" : "Upcoming Events"} intro="Professional development, technical seminars, networking and social events. All times are Thailand time (ICT, UTC+7). Current listings are illustrative samples, not confirmed events." />
+      <PageHero eyebrow="Events" title={view === "past" ? "Past Events" : "Upcoming Events"} intro="Professional development, technical seminars, networking and social events. All times are Thailand time (ICT, UTC+7)." />
       <div className="container-page py-16">
         <div role="tablist" aria-label="Event timeframe" className="mb-8 flex gap-6 border-b border-border">
           {(["upcoming", "past"] as const).map((v) => (
@@ -42,7 +42,7 @@ function Events() {
           </label>
         </div>
         <div className="mt-10">
-          {list.length ? <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">{list.map((e) => <EventCard key={e.slug} event={e} />)}</div> : <EmptyState text="No events match your filters." />}
+          {list.length ? <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">{list.map((e) => <EventCard key={e.slug} event={e} />)}</div> : <EmptyState text={view === "upcoming" && cat === "All" && !q ? "No upcoming events are listed at the moment. Open the Past tab to see previous chapter events." : "No events match your filters."} />}
         </div>
       </div>
     </>

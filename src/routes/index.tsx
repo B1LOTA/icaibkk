@@ -14,12 +14,18 @@ export const Route = createFileRoute("/")({
 
 const announcements = [
   "Membership Renewal 2026 — details will be announced by the chapter.",
-  "Upcoming event schedule to be published soon.",
+  "Chapter events from FY 2024–25 and FY 2025–26 are listed on the Events page.",
 ];
 
 function Home() {
   const [cat, setCat] = useState<EventCategory | "All">("All");
-  const upcoming = events.filter(isUpcoming).filter((e) => cat === "All" || e.category === cat).sort((a, b) => a.date.localeCompare(b.date)).slice(0, 3);
+  // Show upcoming events when there are any; otherwise the most recent past events.
+  const hasUpcoming = events.some(isUpcoming);
+  const shown = events
+    .filter((e) => isUpcoming(e) === hasUpcoming)
+    .filter((e) => cat === "All" || e.category === cat)
+    .sort((a, b) => (hasUpcoming ? a.date.localeCompare(b.date) : b.date.localeCompare(a.date)))
+    .slice(0, 3);
   return (
     <>
       <HeroCarousel />
@@ -66,11 +72,11 @@ function Home() {
       </section>
 
       <section className="container-page py-24">
-        <SectionHeading eyebrow="Upcoming events" title="Learn, connect and contribute." intro="Sample listings are illustrative and not confirmed events. Times are Thailand time (ICT)."
+        <SectionHeading eyebrow={hasUpcoming ? "Upcoming events" : "Recent events"} title="Learn, connect and contribute." intro="Times are Thailand time (ICT)."
           action={<div className="flex gap-6"><TextLink to="/events">All events</TextLink><TextLink to="/events" search={{ view: "past" }}>Past events</TextLink></div>} />
         <FilterPills label="Filter events by category" options={eventCategories} value={cat} onChange={setCat} />
         <div className="mt-10">
-          {upcoming.length ? <div className="grid gap-6 md:grid-cols-3">{upcoming.map((e) => <EventCard key={e.slug} event={e} />)}</div> : <EmptyState text="No upcoming events in this category yet." />}
+          {shown.length ? <div className="grid gap-6 md:grid-cols-3">{shown.map((e) => <EventCard key={e.slug} event={e} />)}</div> : <EmptyState text="No events in this category yet." />}
         </div>
       </section>
 
