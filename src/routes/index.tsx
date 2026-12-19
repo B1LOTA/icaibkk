@@ -51,8 +51,8 @@ function Home() {
           <div className="mt-8"><TextLink to="/chapter/about">Learn more</TextLink></div>
         </div>
         <figure>
-          <img src={images.members.src} alt={images.members.alt} width={images.members.w} height={images.members.h} loading="lazy" className="aspect-[692/443] w-full object-cover shadow-card" />
-          <figcaption className="mt-3 text-xs text-muted-foreground">Members of the Thai (Bangkok) Chapter of ICAI</figcaption>
+          <img src={images.bangkok.src} alt={images.bangkok.alt} width={images.bangkok.w} height={images.bangkok.h} loading="lazy" className="aspect-[692/443] w-full object-cover shadow-card" />
+          <figcaption className="mt-3 text-xs text-muted-foreground">Bangkok, Thailand</figcaption>
         </figure>
       </section>
 

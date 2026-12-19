@@ -2,15 +2,9 @@
 // chapter-approved information before going live.
 import { BookOpen, CalendarHeart, GraduationCap, Handshake, Library, Users } from "lucide-react";
 import bangkokImg from "@/assets/hero-bangkok.jpg";
-import networkingImg from "@/assets/hero-networking.jpg";
-import conferenceImg from "@/assets/hero-conference.jpg";
-import membersAsset from "@/assets/chapter-members.jpg.asset.json";
 
 export const images = {
-  members: { src: membersAsset.url, w: 692, h: 443, alt: "Members of the Thai (Bangkok) Chapter of ICAI" },
   bangkok: { src: bangkokImg, w: 1920, h: 1088, alt: "Bangkok skyline at dusk across the Chao Phraya River" },
-  networking: { src: networkingImg, w: 1920, h: 1088, alt: "Illustrative image: professionals networking at an evening reception" },
-  conference: { src: conferenceImg, w: 1920, h: 1088, alt: "Illustrative image: panel discussion at a professional seminar" },
 };
 
 export const benefits = [
@@ -168,10 +162,6 @@ export const membershipFigures = [
   { year: "FY 2025–26", members: 16, amount: "THB 32,000" },
 ];
 export const membershipFiguresNote = "Figures represent annual membership collections recorded separately for each financial year.";
-
-export const gallery = [
-  { ...images.members, caption: "Members of the Thai (Bangkok) Chapter of ICAI" },
-];
 
 export type Program = { slug: string; title: string; category: string; summary: string; body: string[] };
 // PLACEHOLDER program areas — confirm with the chapter.

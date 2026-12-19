@@ -11,8 +11,8 @@ export const Route = createFileRoute("/media/")({
       <SubPageLayout base="/media" sections={mediaSections}>
         <div className="grid gap-6 md:grid-cols-2">{articles.map((a) => <ArticleCard key={a.slug} article={a} />)}</div>
         <figure className="mt-14">
-          <img src={images.members.src} alt={images.members.alt} width={images.members.w} height={images.members.h} loading="lazy" className="w-full shadow-card" />
-          <figcaption className="mt-3 flex items-center justify-between text-xs text-muted-foreground">Members of the Thai (Bangkok) Chapter of ICAI <TextLink to="/media/gallery">Photo gallery</TextLink></figcaption>
+          <img src={images.bangkok.src} alt={images.bangkok.alt} width={images.bangkok.w} height={images.bangkok.h} loading="lazy" className="w-full shadow-card" />
+          <figcaption className="mt-3 flex items-center justify-between text-xs text-muted-foreground">Bangkok, Thailand <TextLink to="/media/gallery">Photo gallery</TextLink></figcaption>
         </figure>
       </SubPageLayout>
     </>
